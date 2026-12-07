@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KAIFI MANAGER" />
+  <meta name="theme-color" content="#0A0A0B" id="meta-theme-color" />
+  <title>KAIFI MANAGER · Private Finance</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg-primary: #0A0A0B;
+      --bg-elevated: #141416;
+      --bg-card: #1A1A1E;
+      --bg-input: #222227;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-card: rgba(255, 255, 255, 0.07);
+      --text-primary: #F5F3EE;
+      --text-secondary: #A19E95;
+      --text-muted: #6E6B64;
+      --gold-primary: #D4AF37;
+      --gold-light: #E8C96B;
+      --gold-dark: #9E7E1E;
+      --gold-tint: rgba(212, 175, 55, 0.12);
+      --danger: #E05252;
+      --danger-tint: rgba(224, 82, 82, 0.14);
+      --success: #3BB273;
+      --success-tint: rgba(59, 178, 115, 0.14);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #F6F4EF;
+      --bg-elevated: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-input: #EFECE4;
+      --border-subtle: rgba(166, 130, 32, 0.28);
+      --border-card: rgba(20, 20, 22, 0.08);
+      --text-primary: #141416;
+      --text-secondary: #5C5952;
+      --text-muted: #8C887E;
+      --gold-primary: #B0891E;
+      --gold-light: #C89F2D;
+      --gold-dark: #856510;
+      --gold-tint: rgba(176, 137, 30, 0.11);
+      --danger: #C93B3B;
+      --danger-tint: rgba(201, 59, 59, 0.11);
+      --success: #258E57;
+      --success-tint: rgba(37, 142, 87, 0.11);
+      --shadow-card: 0 10px 28px rgba(20, 20, 22, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-top: calc(var(--safe-top) + 10px);
+      padding-bottom: calc(var(--safe-bottom) + 28px);
+      padding-left: 16px;
+      padding-right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .monogram-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #1F1F23, #0D0D0F);
+      border: 1px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      color: var(--gold-primary);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 999px;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .theme-pill span {
+      width: 28px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: all 0.22s ease;
+    }
+
+    [data-theme="dark"] .theme-pill .pill-dark,
+    [data-theme="light"] .theme-pill .pill-light {
+      background: var(--gold-primary);
+      color: #0A0A0B;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+    }
+
+    .week-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-primary);
+      background: var(--gold-tint);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .balance-amount {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      margin: 4px 0 16px;
+      line-height: 1.1;
+    }
+
+    .balance-amount.negative {
+      color: var(--danger);
+    }
+
+    .budget-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-input);
+      padding: 10px 12px;
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+
+    .budget-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .budget-info span:first-child {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .budget-info strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .edit-budget-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .progress-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .progress-labels .spent-val {
+      color: var(--text-primary);
+    }
+
+    .progress-labels .pct-val {
+      color: var(--gold-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.over {
+      background: var(--danger);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active-expense {
+      background: var(--bg-card);
+      color: var(--gold-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .mode-btn.active-income {
+      background: var(--bg-card);
+      color: var(--success);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border-card);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cat-pill.selected {
+      background: var(--gold-tint);
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.4px;
+    }
+
+    .field input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 11px 12px;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #0A0A0B;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 13px;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .primary-btn.income-submit {
+      background: linear-gradient(135deg, #43C680, #28965B);
+      color: #07140D;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--gold-tint);
+      color: var(--gold-primary);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .metric-box strong {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .breakdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .breakdown-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .breakdown-bar {
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .breakdown-bar div {
+      height: 100%;
+      background: var(--gold-primary);
+      border-radius: 999px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-card);
+      gap: 12px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .setting-row:first-child {
+      padding-top: 0;
+    }
+
+    .setting-copy strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .setting-copy span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .secondary-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .danger-btn {
+      width: 100%;
+      background: var(--danger-tint);
+      border: 1px solid rgba(224, 82, 82, 0.35);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px;
+      border-radius: 13px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tx-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .tx-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tx-amt {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tx-amt.expense {
+      color: var(--text-primary);
+    }
+
+    .tx-amt.income {
+      color: var(--success);
+    }
+
+    .del-tx {
+      background: var(--bg-input);
+      border: none;
+      color: var(--text-secondary);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0A0A0B;
+      color: #F5F3EE;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(var(--safe-top) + 28px) 24px calc(var(--safe-bottom) + 24px);
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lock-crest {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1E1E22, #0E0E10);
+      border: 1.5px solid #D4AF37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #E8C96B;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .lock-header h2 {
+      font-size: 18px;
+      letter-spacing: 1.8px;
+      font-weight: 700;
+    }
+
+    .lock-header p {
+      font-size: 12px;
+      color: #A19E95;
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 16px;
+      margin: 18px 0 8px;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #D4AF37;
+      background: transparent;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: #D4AF37;
+      transform: scale(1.1);
+    }
+
+    .lock-error {
+      height: 18px;
+      font-size: 12px;
+      color: #E05252;
+      font-weight: 600;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 74px);
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .key-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #161619;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #F5F3EE;
+      font-size: 24px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .key-btn:active {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: #D4AF37;
+    }
+
+    .key-btn.action-key {
+      font-size: 13px;
+      font-weight: 600;
+      color: #D4AF37;
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .faceid-unlock-btn {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #E8C96B;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .modal-actions.single {
+      grid-template-columns: 1fr;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 20px);
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1C1C20;
+      color: #F5F3EE;
+      border: 1px solid var(--gold-primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 9500;
+      opacity: 0;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- iPhone Lock Screen -->
+  <div class="lock-screen" id="lock-screen" aria-modal="true" role="dialog">
+    <div class="lock-header">
+      <div class="lock-crest">KM</div>
+      <h2>KAIFI MANAGER</h2>
+      <p id="lock-subtitle">Face ID or 4-Digit Security PIN</p>
+      <div class="pin-dots" id="pin-dots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+      <div class="lock-error" id="lock-error"></div>
+    </div>
+
+    <div class="keypad" id="lock-keypad">
+      <button type="button" class="key-btn" data-key="1">1</button>
+      <button type="button" class="key-btn" data-key="2">2</button>
+      <button type="button" class="key-btn" data-key="3">3</button>
+      <button type="button" class="key-btn" data-key="4">4</button>
+      <button type="button" class="key-btn" data-key="5">5</button>
+      <button type="button" class="key-btn" data-key="6">6</button>
+      <button type="button" class="key-btn" data-key="7">7</button>
+      <button type="button" class="key-btn" data-key="8">8</button>
+      <button type="button" class="key-btn" data-key="9">9</button>
+      <button type="button" class="key-btn action-key" id="keypad-faceid-trigger">Face ID</button>
+      <button type="button" class="key-btn" data-key="0">0</button>
+      <button type="button" class="key-btn action-key" data-key="del">Delete</button>
+    </div>
+
+    <button type="button" class="faceid-unlock-btn" id="faceid-unlock-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M9 9v1"/><path d="M15 9v1"/><path d="M9 15c1.5 1.3 4.5 1.3 6 0"/>
+      </svg>
+      <span>Unlock with Face ID</span>
+    </button>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <div class="monogram-badge">KM</div>
+        <div class="brand-text">
+          <h1>KAIFI MANAGER</h1>
+          <p>PRIVATE FINANCE · STUDENT EDITION</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="theme-pill" id="theme-toggle" aria-label="Toggle Light or Dark Mode">
+          <span class="pill-dark" title="Dark Mode">&#9790;</span>
+          <span class="pill-light" title="Light Mode">&#9728;</span>
+        </button>
+        <button type="button" class="icon-btn" id="manual-lock-btn" aria-label="Lock App" title="Lock App">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="hero-label">AVAILABLE BALANCE</span>
+        <span class="week-chip" id="week-range-label">This Week</span>
+      </div>
+      <div class="balance-amount" id="available-balance">Rs. 0</div>
+
+      <div class="budget-row">
+        <div class="budget-info">
+          <span>Weekly Allowance / Budget</span>
+          <strong id="weekly-budget-display">Rs. 5,000</strong>
+        </div>
+        <button type="button" class="edit-budget-btn" id="edit-budget-btn">Edit Budget</button>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-labels">
+          <span class="spent-val" id="spent-summary">Spent: Rs. 0</span>
+          <span class="pct-val" id="spent-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active-expense" id="mode-expense">Expense · Deduct</button>
+        <button type="button" class="mode-btn" id="mode-income">Extra Income · Add</button>
+      </div>
+
+      <div id="expense-categories" class="category-pills">
+        <button type="button" class="cat-pill selected" data-cat="Food">Food</button>
+        <button type="button" class="cat-pill" data-cat="Transport">Transport</button>
+        <button type="button" class="cat-pill" data-cat="Books">Books</button>
+        <button type="button" class="cat-pill" data-cat="Bills">Bills</button>
+        <button type="button" class="cat-pill" data-cat="Other">Other</button>
+      </div>
+
+      <form id="tx-form">
+        <div class="input-grid" id="tx-input-grid">
+          <div class="field">
+            <label for="tx-amount">Amount (Rs.)</label>
+            <input type="number" id="tx-amount" inputmode="decimal" placeholder="0" min="1" step="any" required />
+          </div>
+          <div class="field">
+            <label for="tx-note" id="tx-note-label">Note (Optional)</label>
+            <input type="text" id="tx-note" placeholder="e.g., Lunch, Careem" maxlength="60" />
+          </div>
+        </div>
+        <button type="submit" class="primary-btn" id="tx-submit-btn">Record Expense</button>
+      </form>
+    </section>
+
+    <nav class="nav-tabs">
+      <button type="button" class="nav-tab active" data-tab="overview">Overview</button>
+      <button type="button" class="nav-tab" data-tab="history">History (<span id="tx-count">0</span>)</button>
+    </nav>
+
+    <section class="tab-panel active" id="tab-overview">
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span>Extra Income</span>
+          <strong id="metric-income" style="color: var(--success);">Rs. 0</strong>
+        </div>
+        <div class="metric-box">
+          <span>Remaining Budget</span>
+          <strong id="metric-remaining">Rs. 5,000</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Category Breakdown</div>
+        <div class="breakdown-list" id="category-breakdown"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Security &amp; Weekly Cycle</div>
+        <div class="setting-row">
+          <div class="setting-copy">
+            <strong>iPhone Face ID / Touch ID</strong>
+            <span id="faceid-status-text">Not configured on this device</span>
+          </div>
+          <button type="button" class="secondary-btn" id="setup-faceid-btn">Enable Face ID</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-copy">
+            <strong>Security PIN</strong>
+            <span>4-digit fallback &amp; reset authorization</span>
+          </div>
+          <button type="button" class="secondary-btn" id="change-pin-btn">Change PIN</button>
+        </div>
+        <div style="margin-top: 14px;">
+          <button type="button" class="danger-btn" id="start-new-week-btn">Start New Week &amp; Export PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-history">
+      <div class="tx-list" id="tx-list"></div>
+    </section>
+  </div>
+
+  <!-- Budget Edit Modal -->
+  <div class="modal-backdrop" id="budget-modal">
+    <div class="modal-card">
+      <h3>Set Weekly Allowance</h3>
+      <p>Enter your base weekly student budget in Pakistani Rupees (Rs.).</p>
+      <div class="field">
+        <label for="budget-input">Weekly Budget (Rs.)</label>
+        <input type="number" id="budget-input" inputmode="decimal" min="0" step="any" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cancel-budget-btn">Cancel</button>
+        <button type="button" class="primary-btn" id="save-budget-btn">Save Budget</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change PIN Modal -->
+  <div class="modal-backdrop" id="pin-modal">
+    <div class="modal-card">
+      <h3>Change Security PIN</h3>
+      <p>Verify your current 4-digit PIN and choose a new 4-digit PIN.</p>
+      <div class="field">
+        <label for="old-pin-input">Current 4-Digit PIN</label>
+        <input type="password" id="old-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" />
+      </div>
+      <div class="field">
+        <label for="new-pin-input">New 4-Digit PIN</label>
+        <input type="password" id="new-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cancel-pin-btn">Cancel</button>
+        <button type="button" class="primary-btn" id="save-pin-btn">Update PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Authorization Modal for Start New Week -->
+  <div class="modal-backdrop" id="auth-reset-modal">
+    <div class="modal-card">
+      <h3>Authorize New Week</h3>
+      <p>Enter your 4-digit Security PIN to generate your weekly PDF report and reset transactions for the new week.</p>
+      <div class="field">
+        <label for="reset-pin-input">4-Digit Security PIN</label>
+        <input type="password" id="reset-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cancel-reset-btn">Cancel</button>
+        <button type="button" class="primary-btn" id="confirm-reset-btn">Verify &amp; Export</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Backup Ready Modal -->
+  <div class="modal-backdrop" id="pdf-modal">
+    <div class="modal-card">
+      <h3>Weekly PDF Backup Ready</h3>
+      <p id="pdf-modal-desc">Your weekly statement has been generated and cleared for the new week. Save a copy to iPhone Files now.</p>
+      <div class="modal-actions single">
+        <button type="button" class="primary-btn" id="share-pdf-btn">Save / Share PDF to Files</button>
+        <button type="button" class="secondary-btn" id="download-pdf-fallback-btn">Download PDF Again</button>
+        <button type="button" class="secondary-btn" id="close-pdf-modal-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      const STORAGE_KEY = 'kaifi_manager_state_v1';
+      const THEME_KEY = 'kaifi_manager_theme';
+      const PIN_KEY = 'kaifi_manager_pin';
+      const CRED_KEY = 'kaifi_manager_webauthn_id';
+
+      const CATEGORIES = ['Food', 'Transport', 'Books', 'Bills', 'Other'];
+
+      function todayISO() {
+        const d = new Date();
+        const off = d.getTimezoneOffset();
+        const local = new Date(d.getTime() - off * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso) return '';
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+
+      function formatRs(val) {
+        const num = Number(val) || 0;
+        const abs = Math.abs(num).toLocaleString('en-PK', {
+          minimumFractionDigits: num % 1 === 0 ? 0 : 2,
+          maximumFractionDigits: 2
+        });
+        return (num < 0 ? '-Rs. ' : 'Rs. ') + abs;
+      }
+
+      function defaultState() {
+        return {
+          budget: 5000,
+          weekStart: todayISO(),
+          transactions: []
+        };
+      }
+
+      let state = (() => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            budget: typeof parsed.budget === 'number' ? parsed.budget : 5000,
+            weekStart: parsed.weekStart || todayISO(),
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
+          };
+        } catch {
+          return defaultState();
+        }
+      })();
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function getPin() {
+        return localStorage.getItem(PIN_KEY) || '1234';
+      }
+
+      function setPin(newPin) {
+        localStorage.setItem(PIN_KEY, newPin);
+      }
+
+      const metaTheme = document.getElementById('meta-theme-color');
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem(THEME_KEY, theme);
+        metaTheme.setAttribute('content', theme === 'dark' ? '#0A0A0B' : '#F6F4EF');
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      // Lock Screen & WebAuthn Face ID
+      const lockScreen = document.getElementById('lock-screen');
+      const pinDots = Array.from(document.querySelectorAll('#pin-dots .pin-dot'));
+      const lockError = document.getElementById('lock-error');
+      const faceIdUnlockBtn = document.getElementById('faceid-unlock-btn');
+      const faceIdStatusText = document.getElementById('faceid-status-text');
+      const setupFaceIdBtn = document.getElementById('setup-faceid-btn');
+
+      let enteredPin = '';
+      let isLocked = true;
+      let backgroundTimestamp = null;
+
+      function updatePinDots() {
+        pinDots.forEach((dot, idx) => {
+          dot.classList.toggle('filled', idx < enteredPin.length);
+        });
+      }
+
+      function lockApp(autoTriggerBiometric = false) {
+        isLocked = true;
+        enteredPin = '';
+        lockError.textContent = '';
+        updatePinDots();
+        lockScreen.classList.remove('unlocked');
+        if (autoTriggerBiometric && localStorage.getItem(CRED_KEY)) {
+          setTimeout(() => authenticateFaceID(true), 250);
+        }
+      }
+
+      function unlockApp() {
+        isLocked = false;
+        enteredPin = '';
+        lockError.textContent = '';
+        updatePinDots();
+        lockScreen.classList.add('unlocked');
+      }
+
+      function bufToBase64(buf) {
+        return btoa(String.fromCharCode(...new Uint8Array(buf)));
+      }
+
+      function base64ToBuf(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes.buffer;
+      }
+
+      function updateFaceIDUI() {
+        const hasCred = Boolean(localStorage.getItem(CRED_KEY));
+        faceIdStatusText.textContent = hasCred
+          ? 'Enabled · Auto-prompts on launch & return'
+          : 'Not configured on this device';
+        setupFaceIdBtn.textContent = hasCred ? 'Re-register Face ID' : 'Enable Face ID';
+      }
+
+      async function registerFaceID() {
+        if (!window.PublicKeyCredential || !navigator.credentials) {
+          showToast('Biometrics unavailable in this browser');
+          return;
+        }
+        try {
+          const challenge = crypto.getRandomValues(new Uint8Array(32));
+          const userId = crypto.getRandomValues(new Uint8Array(16));
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: { name: 'KAIFI MANAGER' },
+              user: {
+                id: userId,
+                name: 'student@kaifimanager.local',
+                displayName: 'KAIFI Student'
+              },
+              pubKeyCredParams: [
+                { type: 'public-key', alg: -7 },
+                { type: 'public-key', alg: -257 }
+              ],
+              authenticatorSelection: {
+                authenticatorAttachment: 'platform',
+                userVerification: 'required'
+              },
+              timeout: 60000
+            }
+          });
+          if (cred && cred.rawId) {
+            localStorage.setItem(CRED_KEY, bufToBase64(cred.rawId));
+            updateFaceIDUI();
+            showToast('Face ID / Touch ID enabled');
+          }
+        } catch {
+          showToast('Face ID setup cancelled or unsupported');
+        }
+      }
+
+      async function authenticateFaceID(silent = false) {
+        const storedId = localStorage.getItem(CRED_KEY);
+        if (!storedId) {
+          if (!silent) {
+            lockError.textContent = 'Unlock with PIN (1234), then tap Enable Face ID in Overview';
+          }
+          return;
+        }
+        if (!window.PublicKeyCredential || !navigator.credentials) {
+          if (!silent) lockError.textContent = 'Biometrics unavailable · Enter 4-digit PIN';
+          return;
+        }
+        try {
+          const challenge = crypto.getRandomValues(new Uint8Array(32));
+          const assertion = await navigator.credentials.get({
+            publicKey: {
+              challenge,
+              allowCredentials: [{
+                type: 'public-key',
+                id: base64ToBuf(storedId)
+              }],
+              userVerification: 'required',
+              timeout: 60000
+            }
+          });
+          if (assertion) {
+            unlockApp();
+          }
+        } catch {
+          if (!silent) {
+            lockError.textContent = 'Face ID not verified · Enter 4-digit PIN';
+          }
+        }
+      }
+
+      document.getElementById('lock-keypad').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn.id === 'keypad-faceid-trigger') {
+          authenticateFaceID(false);
+          return;
+        }
+        const key = btn.dataset.key;
+        if (!key) return;
+        lockError.textContent = '';
+
+        if (key === 'del') {
+          enteredPin = enteredPin.slice(0, -1);
+          updatePinDots();
+          return;
+        }
+
+        if (enteredPin.length < 4) {
+          enteredPin += key;
+          updatePinDots();
+          if (enteredPin.length === 4) {
+            if (enteredPin === getPin()) {
+              setTimeout(unlockApp, 110);
+            } else {
+              lockError.textContent = 'Incorrect PIN · Try again';
+              setTimeout(() => {
+                enteredPin = '';
+                updatePinDots();
+              }, 260);
+            }
+          }
+        }
+      });
+
+      faceIdUnlockBtn.addEventListener('click', () => authenticateFaceID(false));
+      setupFaceIdBtn.addEventListener('click', registerFaceID);
+      document.getElementById('manual-lock-btn').addEventListener('click', () => lockApp(false));
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          backgroundTimestamp = Date.now();
+        } else if (document.visibilityState === 'visible' && backgroundTimestamp) {
+          const elapsed = Date.now() - backgroundTimestamp;
+          backgroundTimestamp = null;
+          if (elapsed >= 15000 && !isLocked) {
+            lockApp(true);
+          }
+        }
+      });
+
+      // Dashboard & Transaction Logic
+      let txMode = 'expense';
+      let selectedCategory = 'Food';
+
+      const modeExpenseBtn = document.getElementById('mode-expense');
+      const modeIncomeBtn = document.getElementById('mode-income');
+      const expenseCatsWrap = document.getElementById('expense-categories');
+      const txNoteLabel = document.getElementById('tx-note-label');
+      const txNoteInput = document.getElementById('tx-note');
+      const txSubmitBtn = document.getElementById('tx-submit-btn');
+
+      function setTxMode(mode) {
+        txMode = mode;
+        if (mode === 'expense') {
+          modeExpenseBtn.className = 'mode-btn active-expense';
+          modeIncomeBtn.className = 'mode-btn';
+          expenseCatsWrap.style.display = 'flex';
+          txNoteLabel.textContent = 'Note (Optional)';
+          txNoteInput.placeholder = 'e.g., Lunch, Careem';
+          txSubmitBtn.textContent = 'Record Expense';
+          txSubmitBtn.className = 'primary-btn';
+        } else {
+          modeExpenseBtn.className = 'mode-btn';
+          modeIncomeBtn.className = 'mode-btn active-income';
+          expenseCatsWrap.style.display = 'none';
+          txNoteLabel.textContent = 'Source Note';
+          txNoteInput.placeholder = 'e.g., Freelance, Family, Stipend';
+          txSubmitBtn.textContent = 'Add Extra Income';
+          txSubmitBtn.className = 'primary-btn income-submit';
+        }
+      }
+
+      modeExpenseBtn.addEventListener('click', () => setTxMode('expense'));
+      modeIncomeBtn.addEventListener('click', () => setTxMode('income'));
+
+      expenseCatsWrap.addEventListener('click', (e) => {
+        const pill = e.target.closest('.cat-pill');
+        if (!pill) return;
+        selectedCategory = pill.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach((p) => p.classList.remove('selected'));
+        pill.classList.add('selected');
+      });
+
+      document.getElementById('tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amtInput = document.getElementById('tx-amount');
+        const amount = parseFloat(amtInput.value);
+        if (!amount || amount <= 0) {
+          showToast('Enter a valid amount');
+          return;
+        }
+        const note = txNoteInput.value.trim();
+        const tx = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          date: todayISO(),
+          timestamp: Date.now(),
+          type: txMode,
+          category: txMode === 'expense' ? selectedCategory : 'Extra Income',
+          note: note || (txMode === 'expense' ? selectedCategory : 'Extra Income'),
+          amount: Math.round(amount * 100) / 100
+        };
+        state.transactions.unshift(tx);
+        saveState();
+        amtInput.value = '';
+        txNoteInput.value = '';
+        renderAll();
+        showToast(txMode === 'expense' ? 'Expense recorded' : 'Extra income added');
+      });
+
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          document.querySelectorAll('.nav-tab').forEach((t) => t.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('tab-' + target).classList.add('active');
+        });
+      });
+
+      document.getElementById('tx-list').addEventListener('click', (e) => {
+        const del = e.target.closest('.del-tx');
+        if (!del) return;
+        const id = del.dataset.id;
+        state.transactions = state.transactions.filter((t) => t.id !== id);
+        saveState();
+        renderAll();
+        showToast('Transaction removed');
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function computeTotals() {
+        let totalSpent = 0;
+        let totalIncome = 0;
+        const catTotals = { Food: 0, Transport: 0, Books: 0, Bills: 0, Other: 0 };
+
+        for (const tx of state.transactions) {
+          if (tx.type === 'expense') {
+            totalSpent += tx.amount;
+            const cat = CATEGORIES.includes(tx.category) ? tx.category : 'Other';
+            catTotals[cat] += tx.amount;
+          } else {
+            totalIncome += tx.amount;
+          }
+        }
+        const totalPool = state.budget + totalIncome;
+        const available = totalPool - totalSpent;
+        const pct = totalPool > 0 ? Math.round((totalSpent / totalPool) * 100) : (totalSpent > 0 ? 100 : 0);
+
+        return { totalSpent, totalIncome, totalPool, available, pct, catTotals };
+      }
+
+      function renderAll() {
+        const { totalSpent, totalIncome, available, pct, catTotals } = computeTotals();
+
+        const balEl = document.getElementById('available-balance');
+        balEl.textContent = formatRs(available);
+        balEl.classList.toggle('negative', available < 0);
+
+        document.getElementById('week-range-label').textContent =
+          `${formatDisplayDate(state.weekStart)} – ${formatDisplayDate(todayISO())}`;
+        document.getElementById('weekly-budget-display').textContent = formatRs(state.budget);
+        document.getElementById('spent-summary').textContent = `Spent: ${formatRs(totalSpent)}`;
+        document.getElementById('spent-pct').textContent = `${pct}%`;
+
+        const fillEl = document.getElementById('progress-fill');
+        fillEl.style.width = `${Math.min(pct, 100)}%`;
+        fillEl.classList.toggle('over', pct > 100);
+
+        document.getElementById('metric-income').textContent = formatRs(totalIncome);
+        document.getElementById('metric-remaining').textContent = formatRs(available);
+        document.getElementById('tx-count').textContent = state.transactions.length;
+
+        const breakdownEl = document.getElementById('category-breakdown');
+        breakdownEl.innerHTML = CATEGORIES.map((cat) => {
+          const val = catTotals[cat] || 0;
+          const share = totalSpent > 0 ? Math.round((val / totalSpent) * 100) : 0;
+          return `
+            <div class="breakdown-item">
+              <div class="breakdown-head">
+                <span>${cat}</span>
+                <span>${formatRs(val)} (${share}%)</span>
+              </div>
+              <div class="breakdown-bar"><div style="width:${share}%"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        const listEl = document.getElementById('tx-list');
+        if (state.transactions.length === 0) {
+          listEl.innerHTML = '<div class="card empty-state">No transactions recorded this week yet.</div>';
+        } else {
+          listEl.innerHTML = state.transactions.map((tx) => {
+            const isExp = tx.type === 'expense';
+            return `
+              <div class="tx-item">
+                <div class="tx-left">
+                  <div class="tx-title">${escapeHtml(tx.note)}</div>
+                  <div class="tx-meta">${escapeHtml(tx.category)} · ${formatDisplayDate(tx.date)}</div>
+                </div>
+                <div class="tx-right">
+                  <span class="tx-amt ${isExp ? 'expense' : 'income'}">${isExp ? '-' : '+'}${formatRs(tx.amount)}</span>
+                  <button type="button" class="del-tx" data-id="${tx.id}" aria-label="Delete">&#10005;</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Modals: Budget & PIN
+      const budgetModal = document.getElementById('budget-modal');
+      const budgetInput = document.getElementById('budget-input');
+
+      document.getElementById('edit-budget-btn').addEventListener('click', () => {
+        budgetInput.value = state.budget;
+        budgetModal.classList.add('open');
+      });
+      document.getElementById('cancel-budget-btn').addEventListener('click', () => {
+        budgetModal.classList.remove('open');
+      });
+      document.getElementById('save-budget-btn').addEventListener('click', () => {
+        const val = parseFloat(budgetInput.value);
+        if (isNaN(val) || val < 0) {
+          showToast('Enter a valid budget');
+          return;
+        }
+        state.budget = Math.round(val * 100) / 100;
+        saveState();
+        budgetModal.classList.remove('open');
+        renderAll();
+        showToast('Weekly budget updated');
+      });
+
+      const pinModal = document.getElementById('pin-modal');
+      const oldPinInput = document.getElementById('old-pin-input');
+      const newPinInput = document.getElementById('new-pin-input');
+
+      document.getElementById('change-pin-btn').addEventListener('click', () => {
+        oldPinInput.value = '';
+        newPinInput.value = '';
+        pinModal.classList.add('open');
+      });
+      document.getElementById('cancel-pin-btn').addEventListener('click', () => {
+        pinModal.classList.remove('open');
+      });
+      document.getElementById('save-pin-btn').addEventListener('click', () => {
+        const oldVal = oldPinInput.value.trim();
+        const newVal = newPinInput.value.trim();
+        if (oldVal !== getPin()) {
+          showToast('Current PIN is incorrect');
+          return;
+        }
+        if (!/^\d{4}$/.test(newVal)) {
+          showToast('New PIN must be 4 digits');
+          return;
+        }
+        setPin(newVal);
+        pinModal.classList.remove('open');
+        showToast('Security PIN updated');
+      });
+
+      // Pure Client-Side Multi-Page PDF Generator
+      function pdfSafeText(str) {
+        return String(str || '')
+          .replace(/[^ -~]/g, ' ')
+          .replace(/\/g, '\\')
+          .replace(/\(/g, '\(')
+          .replace(/\)/g, '\)');
+      }
+
+      function generateWeeklyPDFBytes(snapshot) {
+        const { budget, weekStart, weekEnd, transactions } = snapshot;
+        let totalSpent = 0;
+        let totalIncome = 0;
+        transactions.forEach((t) => {
+          if (t.type === 'expense') totalSpent += t.amount;
+          else totalIncome += t.amount;
+        });
+        const closingBalance = budget + totalIncome - totalSpent;
+
+        const lines = [];
+        const addText = (x, y, size, font, text) => {
+          lines.push(`BT /${font} ${size} Tf ${x} ${y} Td (${pdfSafeText(text)}) Tj ET`);
+        };
+        const addLine = (x1, y1, x2, y2) => {
+          lines.push(`${x1} ${y1} m ${x2} ${y2} l S`);
+        };
+
+        const pages = [];
+        let y = 780;
+
+        addText(45, y, 18, 'F2', 'KAIFI MANAGER');
+        y -= 16;
+        addText(45, y, 9, 'F1', 'PRIVATE FINANCE - STUDENT EDITION | WEEKLY STATEMENT');
+        y -= 14;
+        addLine(45, y, 550, y);
+        y -= 20;
+
+        addText(45, y, 10, 'F2', `Period: ${weekStart} to ${weekEnd}`);
+        y -= 22;
+
+        addText(45, y, 10, 'F1', `Weekly Allowance:   ${formatRs(budget)}`);
+        y -= 15;
+        addText(45, y, 10, 'F1', `Extra Income:       ${formatRs(totalIncome)}`);
+        y -= 15;
+        addText(45, y, 10, 'F1', `Total Spent:        ${formatRs(totalSpent)}`);
+        y -= 15;
+        addText(45, y, 11, 'F2', `Closing Balance:    ${formatRs(closingBalance)}`);
+        y -= 20;
+        addLine(45, y, 550, y);
+        y -= 22;
+
+        const drawTableHeader = () => {
+          addText(45, y, 9, 'F2', 'DATE');
+          addText(115, y, 9, 'F2', 'TYPE');
+          addText(175, y, 9, 'F2', 'CATEGORY');
+          addText(260, y, 9, 'F2', 'NOTE');
+          addText(465, y, 9, 'F2', 'AMOUNT');
+          y -= 8;
+          addLine(45, y, 550, y);
+          y -= 15;
+        };
+
+        drawTableHeader();
+
+        const ordered = [...transactions].reverse();
+        if (ordered.length === 0) {
+          addText(45, y, 10, 'F1', 'No transactions recorded during this period.');
+        } else {
+          for (const tx of ordered) {
+            if (y < 65) {
+              pages.push(lines.join('
+'));
+              lines.length = 0;
+              y = 780;
+              addText(45, y, 10, 'F2', 'KAIFI MANAGER - Continued');
+              y -= 22;
+              drawTableHeader();
+            }
+            const typeLabel = tx.type === 'expense' ? 'Expense' : 'Income';
+            const noteTrim = (tx.note || '').slice(0, 32);
+            const amtLabel = (tx.type === 'expense' ? '-' : '+') + formatRs(tx.amount);
+
+            addText(45, y, 9, 'F1', tx.date);
+            addText(115, y, 9, 'F1', typeLabel);
+            addText(175, y, 9, 'F1', (tx.category || '').slice(0, 14));
+            addText(260, y, 9, 'F1', noteTrim);
+            addText(465, y, 9, 'F2', amtLabel);
+            y -= 15;
+          }
+        }
+
+        pages.push(lines.join('
+'));
+
+        const objects = [];
+        const addObj = (body) => {
+          objects.push(body);
+          return objects.length;
+        };
+
+        const catalogId = addObj('');
+        const pagesId = addObj('');
+        const fontRegId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+        const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+
+        const pageIds = [];
+        for (const streamContent of pages) {
+          const contentId = addObj(
+            `<< /Length ${streamContent.length} >>
+stream
+${streamContent}
+endstream`
+          );
+          const pageId = addObj(
+            `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] ` +
+            `/Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R >> >> ` +
+            `/Contents ${contentId} 0 R >>`
+          );
+          pageIds.push(pageId);
+        }
+
+        objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+        objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
+
+        let pdf = '%PDF-1.4
+';
+        const offsets = [0];
+        for (let i = 0; i < objects.length; i++) {
+          offsets.push(pdf.length);
+          pdf += `${i + 1} 0 obj
+${objects[i]}
+endobj
+`;
+        }
+
+        const xrefStart = pdf.length;
+        pdf += `xref
+0 ${objects.length + 1}
+`;
+        pdf += '0000000000 65535 f 
+';
+        for (let i = 1; i < offsets.length; i++) {
+          pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n 
+`;
+        }
+        pdf += `trailer
+<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>
+startxref
+${xrefStart}
+%%EOF`;
+
+        return new TextEncoder().encode(pdf);
+      }
+
+      const authResetModal = document.getElementById('auth-reset-modal');
+      const resetPinInput = document.getElementById('reset-pin-input');
+      const pdfModal = document.getElementById('pdf-modal');
+
+      let lastPdfBlob = null;
+      let lastPdfFilename = '';
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      document.getElementById('start-new-week-btn').addEventListener('click', () => {
+        resetPinInput.value = '';
+        authResetModal.classList.add('open');
+      });
+
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        authResetModal.classList.remove('open');
+      });
+
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        if (resetPinInput.value.trim() !== getPin()) {
+          showToast('Incorrect Security PIN');
+          return;
+        }
+        authResetModal.classList.remove('open');
+
+        const endIso = todayISO();
+        const filename = `KAIFI-Weekly-Report-${endIso}.pdf`;
+        const pdfBytes = generateWeeklyPDFBytes({
+          budget: state.budget,
+          weekStart: state.weekStart,
+          weekEnd: endIso,
+          transactions: state.transactions
+        });
+
+        lastPdfBlob = new Blob([pdfBytes], { type: 'application/pdf' });
+        lastPdfFilename = filename;
+
+        triggerBlobDownload(lastPdfBlob, filename);
+
+        state.transactions = [];
+        state.weekStart = endIso;
+        saveState();
+        renderAll();
+
+        document.getElementById('pdf-modal-desc').textContent =
+          `Saved "${filename}" and reset your week. Tap below to save directly to iPhone Files.`;
+        pdfModal.classList.add('open');
+      });
+
+      document.getElementById('share-pdf-btn').addEventListener('click', async () => {
+        if (!lastPdfBlob) return;
+        const file = new File([lastPdfBlob], lastPdfFilename, { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: lastPdfFilename,
+              text: 'KAIFI MANAGER Weekly Finance Statement'
+            });
+            return;
+          } catch {
+            // Fallback to download
+          }
+        }
+        triggerBlobDownload(lastPdfBlob, lastPdfFilename);
+        showToast('PDF downloaded');
+      });
+
+      document.getElementById('download-pdf-fallback-btn').addEventListener('click', () => {
+        if (lastPdfBlob) triggerBlobDownload(lastPdfBlob, lastPdfFilename);
+      });
+
+      document.getElementById('close-pdf-modal-btn').addEventListener('click', () => {
+        pdfModal.classList.remove('open');
+      });
+
+      updateFaceIDUI();
+      renderAll();
+      lockApp(true);
+    })();
+  </script>
+</body>
+</html>
